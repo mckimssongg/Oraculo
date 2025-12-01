@@ -8,7 +8,7 @@ def simular_futuro(saldo_inicial, dias=30, n_sims=10000):
     Utiliza vectorización de NumPy para simular 10,000 futuros posibles en milisegundos.
     """
     
-    # 1. Obtener parámetros de distribuciones (de la BD)
+    # 1. Obtener parámetros de distribuciones
     # Filtramos solo categorías variables para la estocasticidad
     cats_variables = Categoria.objects.filter(tipo='VARIABLE')
     
@@ -67,7 +67,7 @@ def simular_futuro(saldo_inicial, dias=30, n_sims=10000):
     # ¿En cuántos universos terminamos en rojo?
     prob_ruina = np.mean(np.any(trayectorias < 0, axis=1)) * 100
     
-    # Calculamos percentiles para dibujar el "Fan Chart"
+    # Calculamos percentiles para dibujar el Fan Chart
     # P10 (Muy pesimista), P25, P50 (Mediana), P75, P90 (Muy optimista)
     percentiles = np.percentile(trayectorias, [10, 25, 50, 75, 90], axis=0)
     

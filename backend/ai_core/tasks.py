@@ -27,8 +27,8 @@ def process_receipt_task(transaction_id, image_path):
             if tx.monto == 0 and suggestion_amount > 0:
                 tx.monto = suggestion_amount
             
-            # Actualizar categoría si la IA sugiere una (heurística)
-            # En un sistema real, mapearíamos el string devuelto a un ID de Categoria
+            # Actualizar categoría si el modelo sugiere una heurística
+            # TODO: mapearíamos el string devuelto a un ID de Categoria
             suggestion_cat_name = result.get("category_suggestion")
             if suggestion_cat_name:
                 # Intentamos buscar la categoría por nombre (ej. 'COMIDA')

@@ -7,7 +7,6 @@ class Categoria(models.Model):
     ]
     nombre = models.CharField(max_length=50, unique=True)
     tipo = models.CharField(max_length=10, choices=TIPO_CHOICES)
-    # Parametros para simulación
     media_diaria_estimada = models.FloatField(default=0.0)
     std_diaria_estimada = models.FloatField(default=0.0)
     
@@ -19,7 +18,6 @@ class Transaccion(models.Model):
     descripcion = models.CharField(max_length=255, blank=True)
     categoria = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True)
     
-    # Auditoría de IA
     imagen_factura = models.ImageField(upload_to='facturas/', null=True, blank=True)
     texto_ocr_raw = models.TextField(blank=True)
     es_prediccion_ia = models.BooleanField(default=False)

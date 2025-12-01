@@ -5,7 +5,7 @@ import os
 import numpy as np
 from django.conf import settings
 
-# Inicializamos el lector de EasyOCR globalmente para no recargarlo (consume RAM)
+# Inicializamos el lector de EasyOCR globalmente para no recargarlo 
 # Usamos 'es' (español) y 'en' (inglés) y activamos GPU si está disponible
 try:
     reader = easyocr.Reader(['es', 'en'], gpu=False) # GPU False para asegurar compatibilidad en Docker básico
