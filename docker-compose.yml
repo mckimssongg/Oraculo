@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  # 1. Base de Datos
+  db:
+    image: postgres:15-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=oraculo_db
+      - POSTGRES_USER=oraculo_user
+      - POSTGRES_PASSWORD=secret_local
+    networks:
+      - oraculo_net
+
+  # 2. Broker de Mensajes
+  redis:
+    image: redis:7-alpine
+    networks:
+      - oraculo_net
+
+  # 3. API & Admin (Django)
+  web:
+    build: ./backend
+    command: gunicorn core.wsgi:application --bind 0.0.0.0:8000
+    volumes:
+      - ./backend:/app
+      - static_volume:/app/static
+      - media_volume:/app/media
+    depends_on:
+      - db
+      - redis
+    env_file: .env
+    networks:
+      - oraculo_net
+
+  # 4. Worker de IA y Cálculo (Celery)
+  worker:
+    build: ./backend
+    command: celery -A core worker --loglevel=info --concurrency=1
+    volumes:
+      - ./backend:/app
+      - media_volume:/app/media
+    environment:
+      - C_FORCE_ROOT=1
+    depends_on:
+      - redis
+      - db
+    env_file: .env
+    networks:
+      - oraculo_net
+
+  # 5. Scheduler (Celery Beat)
+  beat:
+    build: ./backend
+    command: celery -A core beat --loglevel=info
+    depends_on:
+      - redis
+      - db
+    env_file: .env
+    networks:
+      - oraculo_net
+
+  # 6. Frontend (Vue)
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - web
+    networks:
+      - oraculo_net
+
+volumes:
+  postgres_data:
+  static_volume:
+  media_volume:
+
+networks:
+  oraculo_net:
+    driver: bridge
