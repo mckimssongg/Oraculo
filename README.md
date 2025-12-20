@@ -1,4 +1,4 @@
-# El Oráculo (Proyecto de Finanzas con IA)
+# El Oráculo 
 
 Sistema de predicción financiera de alta frecuencia que utiliza **Simulaciones de Monte Carlo** y **Visión Computacional** local para estimar la probabilidad de insolvencia futura. 
 
